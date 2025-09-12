@@ -16,6 +16,7 @@ void Student::setName(const string& n) { name = n; }
 void Student::setAge(int a) { age = a; }
 void Student::setGpa(double g) { gpa = g; }
 
-void Student::printInfo() const {
+void Student::printInfo() const
+{
     cout << id << " | " << name << " | " << age << " | GPA: " << gpa << endl;
 }

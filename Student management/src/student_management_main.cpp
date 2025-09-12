@@ -1,11 +1,14 @@
 #include "../include/StudentManager.h"
 #include <iostream>
 using namespace std;
+#define STUDENT_DATA_FILE "StudentDatas.txt"
 
 int main() {
     StudentManager manager;
     int choice;
 
+    if (!manager.loadFromFile(STUDENT_DATA_FILE))
+        cout << "read file error";
     do {
         cout << "\n===== Student Management =====\n";
         cout << "1. Add student\n";
@@ -27,9 +30,16 @@ int main() {
             manager.addStudent(Student(id, name, age, gpa));
         }
         else if (choice == 2) {
-            string id; cout << "Enter ID to remove: "; cin >> id;
-            if (manager.removeStudent(id)) cout << "Removed.\n";
-            else cout << "Not found.\n";
+            string id;
+            cout << "Enter ID to remove: ";
+            cin >> id;
+            if (manager.removeStudent(id))
+            {
+                cout << "Removed.\n";
+                manager.saveToFile(STUDENT_DATA_FILE)
+            }
+            else
+                cout << "Not found.\n";
         }
         else if (choice == 3) {
             string id, name; int age; double gpa;
@@ -55,5 +65,7 @@ int main() {
         }
     } while (choice != 0);
 
+    if(!manager.saveToFile(STUDENT_DATA_FILE))
+        cout << "save file error";
     return 0;
 }
