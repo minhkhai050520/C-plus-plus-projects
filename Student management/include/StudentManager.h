@@ -9,6 +9,10 @@ using namespace std;
 class StudentManager {
 private:
     vector<Student> students;
+    int selectRandonNumber(int, int);
+    int partition(vector<Student>&, int, int);
+    int randomizePartition(vector<Student>&, int, int);
+    void randomizedQuickSort(vector<Student>&, int, int);
 public:
     void addStudent(const Student& s);
     bool removeStudent(const string& id);
@@ -16,6 +20,8 @@ public:
     Student* findStudent(const string& id);
     void showAll() const;
     void sortByGpaDesc();
+    bool loadFromFile(const string &filename);
+    bool saveToFile(const string &filename);
 };
 
 #endif
